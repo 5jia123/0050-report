@@ -37,7 +37,7 @@
       flex-direction: column;
     }
 
-    /* 頂部極簡狀態列（取代原本底部長條） */
+    /* 頂部極簡狀態列 */
     .top-bar {
       height: 54px;
       padding: 0 36px;
@@ -48,6 +48,7 @@
       background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(8px);
       z-index: 20;
+      flex-shrink: 0;
     }
 
     .brand-tag {
@@ -96,13 +97,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 88px 56px;
+      padding: 20px 88px 64px;
       overflow: hidden;
+      z-index: 1;
     }
 
     .slide {
       position: absolute;
-      inset: 18px 88px 54px;
+      inset: 18px 88px 64px;
       display: flex;
       flex-direction: column;
       opacity: 0;
@@ -119,29 +121,32 @@
       transform: translateY(0) scale(1);
     }
 
-    /* 左右懸浮圓形翻頁按鈕 */
+    /* 左右懸浮圓形翻頁按鈕（提高層級確保可點擊） */
     .side-nav-btn {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--primary);
-      font-size: 24px;
+      font-size: 26px;
       line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.12);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.14);
       transition: all 0.2s ease;
-      z-index: 30;
+      z-index: 999;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .side-nav-btn:hover:not(:disabled) {
+    .side-nav-btn:hover:not(:disabled),
+    .side-nav-btn:active:not(:disabled) {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
@@ -154,10 +159,10 @@
       box-shadow: none;
     }
 
-    .side-prev { left: 22px; }
-    .side-next { right: 22px; }
+    .side-prev { left: 20px; }
+    .side-next { right: 20px; }
 
-    /* 底部置中膠囊頁碼切換器 */
+    /* 底部置中膠囊頁碼切換器（內建小箭頭） */
     .floating-pager {
       position: fixed;
       bottom: 14px;
@@ -166,12 +171,40 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 99px;
-      padding: 6px 16px;
+      padding: 6px 12px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.1);
-      z-index: 30;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.12);
+      z-index: 999;
+      pointer-events: auto;
+    }
+
+    .mini-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mini-arrow:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .mini-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
     .pager-dots {
@@ -181,8 +214,8 @@
     }
 
     .pager-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #CBD5D0;
       cursor: pointer;
@@ -199,10 +232,12 @@
       font-weight: 700;
       color: var(--primary);
       border-left: 1px solid var(--border);
-      padding-left: 12px;
+      padding-left: 10px;
+      min-width: 58px;
+      text-align: center;
     }
 
-    /* 內頁標題（左側直條設計） */
+    /* 內頁標題 */
     .slide-header {
       border-left: 5px solid var(--primary);
       padding-left: 18px;
@@ -262,7 +297,7 @@
       gap: 24px;
     }
 
-    /* 封面頁（置中卡片式構圖） */
+    /* 封面頁 */
     .cover-wrap {
       margin: auto;
       width: 100%;
@@ -454,7 +489,6 @@
       margin-top: 12px;
     }
 
-    /* 第四頁專用自然流式排版（修正疊字問題） */
     .p4-stack {
       display: flex;
       flex-direction: column;
@@ -476,8 +510,8 @@
     }
 
     @media (max-width: 960px) {
-      .stage { padding: 16px 20px 64px; }
-      .slide { inset: 14px 20px 62px; }
+      .stage { padding: 16px 20px 72px; }
+      .slide { inset: 14px 20px 70px; }
       .side-nav-btn { display: none; }
       .grid-2, .grid-2-even, .p4-kpi-row { grid-template-columns: 1fr; }
       .cover-wrap { padding: 36px 24px; }
@@ -499,8 +533,8 @@
   </header>
 
   <!-- 左右懸浮圓形翻頁按鈕 -->
-  <button class="side-nav-btn side-prev" id="prevBtn" aria-label="上一頁">‹</button>
-  <button class="side-nav-btn side-next" id="nextBtn" aria-label="下一頁">›</button>
+  <button type="button" class="side-nav-btn side-prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <button type="button" class="side-nav-btn side-next" id="nextBtn" aria-label="下一頁">›</button>
 
   <main class="stage">
 
@@ -627,7 +661,7 @@
       </div>
     </section>
 
-    <!-- 第 4 頁：當期表現與市場訊號（已修正重疊問題） -->
+    <!-- 第 4 頁：當期表現與市場訊號 -->
     <section class="slide" data-title="03 當期表現與市場訊號">
       <div class="slide-header">
         <div>
@@ -639,4 +673,341 @@
 
       <div class="p4-stack">
         <div class="p4-kpi-row">
-          <div class="card card-green p4-kpi
+          <div class="card card-green p4-kpi-card">
+            <div>
+              <div class="kpi-label">12/21 強彈高點（市場預期基準）</div>
+              <div class="kpi-sub">外資單日大買逾 500 億</div>
+            </div>
+            <div class="kpi-value">93.15 元</div>
+          </div>
+          <div class="card card-amber p4-kpi-card">
+            <div>
+              <div class="kpi-label">12/22 實際收盤</div>
+              <div class="kpi-sub">較前日 -2.70 元（單日 -2.90%）</div>
+            </div>
+            <div class="kpi-value amber">90.45 元</div>
+          </div>
+        </div>
+
+        <div class="grid-2-even">
+          <div class="card">
+            <h3 style="font-size:16px; color:var(--primary); margin-bottom:14px;">預期落差比較</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36%;">比較項目</th>
+                  <th>表現與數值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>市場原先預期</strong></td>
+                  <td>延續聖誕行情偏多震盪</td>
+                </tr>
+                <tr>
+                  <td><strong>12/22 實際結果</strong></td>
+                  <td>開低走低收 90.45 元，大盤跌 853.2 點</td>
+                </tr>
+                <tr>
+                  <td><strong>實際 － 預期</strong></td>
+                  <td style="color:var(--accent); font-weight:700;">-2.70 元，回吐前日逾半漲幅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:16px; justify-content:center;">
+            <h3 style="font-size:16px; color:var(--primary);">解釋落差成因</h3>
+            <div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">1. 低估突發政策利空</div>
+              <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+                市場期待年底做帳行情，低估 AI 晶片出口管制加嚴的立即衝擊。
+              </p>
+            </div>
+            <div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">2. 外資籌碼反轉過快</div>
+              <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+                前一日大舉回補，隔日立即轉賣 158.11 億元，風險偏好不穩。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 5 頁：預測方法 -->
+    <section class="slide" data-title="04 預測方法">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">04 / FORECASTING METHODOLOGY</div>
+          <h2 class="slide-title">預測方法：MA5 與 MA20 雙均線＋四因子邏輯推演</h2>
+        </div>
+        <div class="slide-meta">雙均線基準線＋即時變數調整</div>
+      </div>
+
+      <div class="card card-green" style="margin-bottom:20px;">
+        <div style="font-size:15px; line-height:1.6;">
+          結合 <strong>MA5（週線，看短期動能）</strong>與 <strong>MA20（月線，看中期平均成本）</strong>作為基準線，再加入即時四因子變數進行區間調整。
+        </div>
+        <div class="formula-box">N 日 MA ＝ 最近 N 個交易日收盤價總和 ÷ N</div>
+      </div>
+
+      <div class="grid-2-even">
+        <div class="card">
+          <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 01</div>
+          <h3 style="color:var(--primary); margin-bottom:8px;">均線位置</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+            以 90.45 元為起點，觀察 5 日線支撐與 20 日線壓力是否收斂。
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 02</div>
+          <h3 style="color:var(--primary); margin-bottom:8px;">外資籌碼</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+            12/21 大買與 12/22 轉賣拉鋸，外資態度決定能否站穩 92 ~ 93 元。
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 03</div>
+          <h3 style="color:var(--primary); margin-bottom:8px;">政策與消息</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+            美國 AI 晶片管制後續細節影響科技權值股本益比。
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 04</div>
+          <h3 style="color:var(--primary); margin-bottom:8px;">假期效應</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
+            12/25 逢聖誕節休市前後，交投偏觀望，抑制單邊大漲大跌。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 6 頁：預測結果與依據 -->
+    <section class="slide" data-title="05 預測結果與依據">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">05 / FORECAST & SCENARIOS</div>
+          <h2 class="slide-title">預測結果與依據：未來一週三情境延伸</h2>
+        </div>
+        <div class="slide-meta">歷史走勢 (12/15~12/22)<br>虛線為預測區間</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-card">
+          <div class="chart-title">
+            <span>歷史走勢 (12/15 ~ 12/22) 與三情境延伸</span>
+            <span style="font-size:12px; color:var(--muted);">虛線為預測區間</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="forecastChart"></canvas>
+          </div>
+          <div class="chart-notes">
+            <span style="color:var(--info);">● 樂觀 93.0 ~ 96.0</span>
+            <span style="color:var(--accent);">● 中性 88.0 ~ 92.5</span>
+            <span style="color:var(--primary);">● 悲觀 85.0 ~ 88.0</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card card-blue" style="padding:14px 18px;">
+            <div style="font-weight:700; color:var(--info); margin-bottom:4px;">樂觀情境（93.0 ~ 96.0 元）｜25%</div>
+            <p style="font-size:14px; color:var(--muted); line-height:1.5;">
+              利空鈍化、外資轉連續買超，突破 93.15 元並向月線推進。
+            </p>
+          </div>
+          <div class="card card-amber" style="padding:14px 18px;">
+            <div style="font-weight:700; color:var(--accent); margin-bottom:4px;">中性基準情境（88.0 ~ 92.5 元）</div>
+            <p style="font-size:14px; color:var(--muted); line-height:1.5;">
+              聖誕假期前偏觀望，守穩 MA5 支撐，92 ~ 93 元遇壓震盪。
+            </p>
+          </div>
+          <div class="card card-green" style="padding:14px 18px;">
+            <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">悲觀情境（85.0 ~ 88.0 元）</div>
+            <p style="font-size:14px; color:var(--muted); line-height:1.5;">
+              管制消息發酵、外資擴大賣超，回測 85.00 元前低支撐。
+            </p>
+          </div>
+          <div class="card" style="background:var(--primary-soft); border-color:#C2D3CA; padding:14px 18px; font-size:13.5px; line-height:1.55;">
+            <div><strong>預測依據 1｜均線反壓明確：</strong>上方 93 ~ 97 元套牢區與大盤月線壓力重，短期難一次突破。</div>
+            <div style="margin-top:6px;"><strong>預測依據 2｜跌深具技術面支撐：</strong>12/15 已確認 85.00 元有強勁買盤承接，年底調節力道通常趨緩。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 7 頁：結尾 -->
+    <section class="slide" data-title="06 結尾">
+      <div class="cover-wrap">
+        <div class="cover-pill">GROUP 8 · THANK YOU</div>
+        <div class="cover-title" style="letter-spacing:0.06em;">THANK YOU !</div>
+        <p class="cover-sub">0050 未來走勢分析與預測 · 簡報到此結束</p>
+        <div class="cover-authors">
+          <span>413540609 王葦茹</span>
+          <span style="color:var(--border);">|</span>
+          <span>412540238 伍家儀</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部置中膠囊頁碼（含獨立小箭頭，任何螢幕大小都能點） -->
+  <div class="floating-pager">
+    <button type="button" class="mini-arrow" id="miniPrev" aria-label="上一頁">‹</button>
+    <div class="pager-dots" id="pagerDots"></div>
+    <span class="pager-text" id="pagerText">01 / 07</span>
+    <button type="button" class="mini-arrow" id="miniNext" aria-label="下一頁">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = document.querySelectorAll('.slide');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const miniPrev = document.getElementById('miniPrev');
+      const miniNext = document.getElementById('miniNext');
+      const pagerDots = document.getElementById('pagerDots');
+      const pagerText = document.getElementById('pagerText');
+      const topSectionName = document.getElementById('topSectionName');
+      const topProgressFill = document.getElementById('topProgressFill');
+
+      let currentIndex = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'pager-dot' + (idx === 0 ? ' active' : '');
+        dot.title = '第 ' + (idx + 1) + ' 頁';
+        dot.addEventListener('click', () => goToSlide(idx));
+        pagerDots.appendChild(dot);
+      });
+
+      function updateUI() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+        document.querySelectorAll('.pager-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === currentIndex);
+        });
+        const cur = String(currentIndex + 1).padStart(2, '0');
+        const tot = String(slides.length).padStart(2, '0');
+        pagerText.textContent = cur + ' / ' + tot;
+        topSectionName.textContent = slides[currentIndex].dataset.title || '';
+        topProgressFill.style.width = ((currentIndex + 1) / slides.length) * 100 + '%';
+
+        const atStart = currentIndex === 0;
+        const atEnd = currentIndex === slides.length - 1;
+        prevBtn.disabled = atStart;
+        miniPrev.disabled = atStart;
+        nextBtn.disabled = atEnd;
+        miniNext.disabled = atEnd;
+      }
+
+      function goToSlide(idx) {
+        if (idx < 0 || idx >= slides.length) return;
+        currentIndex = idx;
+        updateUI();
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      miniPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      miniNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(currentIndex + 1);
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(currentIndex - 1);
+      });
+
+      updateUI();
+
+      // 圖表初始化（包在 try-catch 裡，確保即使 CDN 載入慢也不會影響翻頁按鈕）
+      try {
+        if (typeof Chart !== 'undefined') {
+          new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+              labels: ['12/01', '12/04', '12/08', '12/11', '12/15', '12/17', '12/19', '12/21', '12/22'],
+              datasets: [{
+                label: '0050 收盤價 (元)',
+                data: [97.90, 96.20, 94.80, 91.50, 85.00, 88.40, 90.80, 93.15, 90.45],
+                borderColor: '#1B4332',
+                backgroundColor: 'rgba(27, 67, 50, 0.08)',
+                borderWidth: 2.5,
+                tension: 0.32,
+                fill: true,
+                pointRadius: 5,
+                pointBackgroundColor: ['#1B4332','#1B4332','#1B4332','#1B4332','#059669','#1B4332','#1B4332','#1D4ED8','#B45309']
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { min: 83, max: 100, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+
+          new Chart(document.getElementById('forecastChart'), {
+            type: 'line',
+            data: {
+              labels: ['12/15', '12/17', '12/19', '12/21', '12/22', '12/25(預)', '12/29(預)'],
+              datasets: [
+                {
+                  label: '歷史走勢',
+                  data: [85.00, 88.40, 90.80, 93.15, 90.45, null, null],
+                  borderColor: '#1B2420',
+                  borderWidth: 2.5,
+                  tension: 0.3,
+                  pointRadius: 4,
+                  pointBackgroundColor: '#1B2420'
+                },
+                {
+                  label: '樂觀 (93.0~96.0)',
+                  data: [null, null, null, null, 90.45, 93.00, 96.00],
+                  borderColor: '#1D4ED8',
+                  borderDash: [6, 5],
+                  borderWidth: 2.5,
+                  pointRadius: 4,
+                  pointBackgroundColor: '#1D4ED8'
+                },
+                {
+                  label: '中性 (88.0~92.5)',
+                  data: [null, null, null, null, 90.45, 90.20, 90.50],
+                  borderColor: '#B45309',
+                  borderDash: [6, 5],
+                  borderWidth: 2.5,
+                  pointRadius: 4,
+                  pointBackgroundColor: '#B45309'
+                },
+                {
+                  label: '悲觀 (85.0~88.0)',
+                  data: [null, null, null, null, 90.45, 87.80, 85.00],
+                  borderColor: '#1B4332',
+                  borderDash: [6, 5],
+                  borderWidth: 2.5,
+                  pointRadius: 4,
+                  pointBackgroundColor: '#1B4332'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+              scales: {
+                y: { min: 83, max: 98, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('圖表載入略過：', err);
+      }
+    })();
+  </script>
+</body>
+</html>
