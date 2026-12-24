@@ -121,7 +121,7 @@
       transform: translateY(0) scale(1);
     }
 
-    /* 左右懸浮圓形翻頁按鈕（提高層級確保可點擊） */
+    /* 左右懸浮圓形翻頁按鈕 */
     .side-nav-btn {
       position: fixed;
       top: 50%;
@@ -162,7 +162,7 @@
     .side-prev { left: 20px; }
     .side-next { right: 20px; }
 
-    /* 底部置中膠囊頁碼切換器（內建小箭頭） */
+    /* 底部置中膠囊頁碼切換器 */
     .floating-pager {
       position: fixed;
       bottom: 14px;
@@ -509,6 +509,13 @@
       flex-wrap: wrap;
     }
 
+    .disclaimer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
     @media (max-width: 960px) {
       .stage { padding: 16px 20px 72px; }
       .slide { inset: 14px 20px 70px; }
@@ -541,7 +548,7 @@
     <!-- 第 1 頁：封面 -->
     <section class="slide active" data-title="00 封面">
       <div class="cover-wrap">
-        <div class="cover-pill">GROUP 8 · FINAL REPORT · 2026/12</div>
+        <div class="cover-pill">GROUP 8 · FINAL REPORT · 2026/12/23</div>
         <h1 class="cover-title">0050 未來走勢分析<br>與預測</h1>
         <p class="cover-sub">
           AI 觀點 · 小組觀點 · 當期表現與市場訊號<br>
@@ -560,36 +567,36 @@
       <div class="slide-header">
         <div>
           <div class="slide-kicker">01 / AI PERSPECTIVE</div>
-          <h2 class="slide-title">AI 觀點：0050 近期走勢偏震盪，大型權值股牽動表現</h2>
+          <h2 class="slide-title">AI 觀點：0050 連兩日急殺，科技權值股承壓回測</h2>
         </div>
-        <div class="slide-meta">區間：12/01 ~ 12/22<br>單位：新台幣（元）</div>
+        <div class="slide-meta">區間：12/01 ~ 12/23<br>單位：新台幣（元）</div>
       </div>
 
       <div class="grid-2">
         <div style="display:flex; flex-direction:column; gap:18px;">
           <div class="card card-green">
-            <div class="kpi-label">12/22 最新收盤價</div>
-            <div class="kpi-value">90.45 <span style="font-size:18px;">元</span></div>
+            <div class="kpi-label">12/23 最新收盤價</div>
+            <div class="kpi-value">87.05 <span style="font-size:18px;">元</span></div>
             <div class="kpi-sub" style="margin-bottom:12px;">
-              較 12/01 <strong style="color:var(--accent);">-7.61%</strong> ｜ 較昨日 <strong style="color:var(--danger);">-2.90%</strong>
+              較 12/01 <strong style="color:var(--accent);">-11.08%</strong> ｜ 較前日 <strong style="color:var(--danger);">-3.76%</strong>
             </div>
             <p style="font-size:14.5px; line-height:1.6;">
-              <strong>AI 判斷：</strong>短線下跌主要反映國際 AI 政策利空與外資籌碼調節，基本面尚未完全轉壞，但須觀察現貨與期貨連續賣超情況。
+              <strong>AI 判斷：</strong>連兩日下跌主要反映美國 AI 出口管制法案落地與內資停損賣壓，短線跌破 5 日線，但外資在 12/23 逆勢轉買，後續須觀察買盤能否延續。
             </p>
           </div>
 
           <div class="card">
             <ul class="bullet-list">
-              <li><strong>近期趨勢判斷：</strong>處於弱勢整理格局，12/22 受美國 AI 晶片出口管制加嚴影響下跌 2.70 元。</li>
-              <li><strong>權值股集中度：</strong>台積電等科技權值股占比高，直接決定 0050 方向。</li>
-              <li><strong>外資動向：</strong>12/21 大買逾 500 億，12/22 立刻轉賣 158.11 億元，籌碼敏感。</li>
+              <li><strong>近期趨勢轉弱：</strong>12/23 單日再跌 3.40 元、收在當日最低 87.05 元，兩日合計回吐 6.10 元。</li>
+              <li><strong>權值股集中度：</strong>台積電等科技權值股占比高，政策利空直接牽動 0050 方向。</li>
+              <li><strong>籌碼多空拉鋸：</strong>12/23 內資投信與自營商合計賣超 135.93 億，但外資卻逆勢買超 103.90 億元，呈現明顯籌碼背離。</li>
             </ul>
           </div>
         </div>
 
         <div class="chart-card">
           <div class="chart-title">
-            <span>12/01 ~ 12/22 0050 收盤價走勢</span>
+            <span>12/01 ~ 12/23 0050 收盤價走勢</span>
             <span style="font-size:12px; color:var(--muted);">單位：新台幣（元）</span>
           </div>
           <div class="chart-wrap">
@@ -609,55 +616,55 @@
       <div class="slide-header">
         <div>
           <div class="slide-kicker">02 / TEAM PERSPECTIVE</div>
-          <h2 class="slide-title">小組觀點：外資與政策面施壓，但低檔具承接力</h2>
+          <h2 class="slide-title">小組觀點：短線急殺回測前低，靜待外資回補訊號</h2>
         </div>
-        <div class="slide-meta">第 8 組延伸整理<br>截至 2026/12/22</div>
+        <div class="slide-meta">第 8 組延伸整理<br>截至 2026/12/23</div>
       </div>
 
       <div class="grid-2-even">
         <div class="card card-amber" style="display:flex; flex-direction:column; gap:16px;">
           <h3 style="color:var(--accent); font-size:18px;">壓抑 0050 的短線逆風</h3>
           <div>
-            <div style="font-weight:700; margin-bottom:4px;">1. AI 出口晶片管制加嚴</div>
+            <div style="font-weight:700; margin-bottom:4px;">1. AI 出口晶片管制法案衝擊</div>
             <p style="font-size:14.5px; color:var(--muted); line-height:1.6;">
-              美國參眾兩院透過較嚴格的 AI 晶片出口管制法，衝擊半導體與科技供應鏈短線信心。
+              美國參眾兩院通過較嚴格的《2026 年出口管制現代化法案》，持續衝擊半導體與 AI 供應鏈短線評價。
             </p>
           </div>
           <div>
-            <div style="font-weight:700; margin-bottom:4px;">2. 大盤跌破月線與法人轉賣</div>
+            <div style="font-weight:700; margin-bottom:4px;">2. 兩日暴跌逾兩千點、內資調節</div>
             <p style="font-size:14.5px; color:var(--muted); line-height:1.6;">
-              12/22 大盤跌破月線（39,033 點），失守三萬九關卡，三大法人合計賣超 191.27 億元，評價面承壓。
+              12/23 大盤再跌 1,396.36 點收 37,271.13 點，兩日合計蒸發 2,249.56 點；投信與自營商合計賣超 135.93 億元。
             </p>
           </div>
           <div style="margin-top:auto; background:var(--accent-soft); padding:14px 18px; border-radius:12px;">
-            <div style="font-size:12.5px; color:var(--accent); font-weight:700;">三大法人 12/22 合計</div>
-            <div style="font-size:28px; font-weight:900; color:var(--accent);">-191.27 億元</div>
+            <div style="font-size:12.5px; color:var(--accent); font-weight:700;">三大法人 12/23 合計</div>
+            <div style="font-size:28px; font-weight:900; color:var(--accent);">-32.03 億元</div>
           </div>
         </div>
 
         <div class="card card-green" style="display:flex; flex-direction:column; gap:16px;">
-          <h3 style="color:var(--primary); font-size:18px;">不可忽略的低檔支撐訊號</h3>
+          <h3 style="color:var(--primary); font-size:18px;">不可忽略的低檔觀察訊號</h3>
           <div>
-            <div style="font-weight:700; margin-bottom:4px;">1. 85.00 元低點承接明確</div>
+            <div style="font-weight:700; margin-bottom:4px;">1. 85.00 元前低支撐將面臨考驗</div>
             <p style="font-size:14.5px; color:var(--muted); line-height:1.6;">
-              0050 在 12/15 創下 85.00 元低點後連續反彈並重回 90 元以上，低檔有內資與買盤承接。
+              0050 收在 87.05 元，距離 12/15 低點 85.00 元僅約 2 元；前次觸及 85 元曾獲強勁買盤承接。
             </p>
           </div>
           <div>
-            <div style="font-weight:700; margin-bottom:4px;">2. 近一月累計仍維持正報酬</div>
+            <div style="font-weight:700; margin-bottom:4px;">2. 外資逆勢轉買逾百億</div>
             <p style="font-size:14.5px; color:var(--muted); line-height:1.6;">
-              相較於 11/20 的 84.45 元，近一個月累計仍上漲約 7.1%，並非單邊崩跌。
+              大盤急殺之際，外資於 12/23 逆勢買超 103.90 億元，顯示部分外資並未跟隨恐慌殺低。
             </p>
           </div>
           <div style="margin-top:auto; background:var(--primary-soft); padding:14px 18px; border-radius:12px;">
-            <div style="font-size:12.5px; color:var(--primary); font-weight:700;">11/20 ~ 12/22 累計漲幅</div>
-            <div style="font-size:28px; font-weight:900; color:var(--primary);">+7.1%</div>
+            <div style="font-size:12.5px; color:var(--primary); font-weight:700;">12/23 外資單日買賣超</div>
+            <div style="font-size:28px; font-weight:900; color:var(--primary);">+103.90 億元</div>
           </div>
         </div>
       </div>
 
       <div class="summary-strip">
-        <strong>小組判斷：</strong>0050 處於「區間震盪、消化利空」階段。短線籌碼與消息面主導波動，只要守住前波低點 85 元，中長期仍具備逢低承接價值。
+        <strong>小組判斷：</strong>12/23 急殺後近一個月漲幅已收斂至平盤（對照 11/23 的 87.00 元約 +0.06%）。短線需嚴守 <strong>85.00 元</strong>關鍵支撐，並觀察外資買超是否具連續性。
       </div>
     </section>
 
@@ -668,24 +675,24 @@
           <div class="slide-kicker">03 / MARKET SIGNALS & VARIANCE</div>
           <h2 class="slide-title">當期表現與市場訊號</h2>
         </div>
-        <div class="slide-meta">三大法人買賣超統計<br>（截至 2026/12/22）</div>
+        <div class="slide-meta">三大法人買賣超統計<br>（截至 2026/12/23）</div>
       </div>
 
       <div class="p4-stack">
         <div class="p4-kpi-row">
           <div class="card card-green p4-kpi-card">
             <div>
-              <div class="kpi-label">12/21 強彈高點（市場預期基準）</div>
-              <div class="kpi-sub">外資單日大買逾 500 億</div>
+              <div class="kpi-label">12/22 收盤價（止跌預期基準）</div>
+              <div class="kpi-sub">前日已重挫 853.2 點</div>
             </div>
-            <div class="kpi-value">93.15 元</div>
+            <div class="kpi-value">90.45 元</div>
           </div>
           <div class="card card-amber p4-kpi-card">
             <div>
-              <div class="kpi-label">12/22 實際收盤</div>
-              <div class="kpi-sub">較前日 -2.70 元（單日 -2.90%）</div>
+              <div class="kpi-label">12/23 實際收盤</div>
+              <div class="kpi-sub">較前日 -3.40 元（單日 -3.76%）</div>
             </div>
-            <div class="kpi-value amber">90.45 元</div>
+            <div class="kpi-value amber">87.05 元</div>
           </div>
         </div>
 
@@ -702,15 +709,15 @@
               <tbody>
                 <tr>
                   <td><strong>市場原先預期</strong></td>
-                  <td>延續聖誕行情偏多震盪</td>
+                  <td>急跌後於 90 元附近止穩整理</td>
                 </tr>
                 <tr>
-                  <td><strong>12/22 實際結果</strong></td>
-                  <td>開低走低收 90.45 元，大盤跌 853.2 點</td>
+                  <td><strong>12/23 實際結果</strong></td>
+                  <td>開低走低收 87.05 元，大盤跌 1,396.36 點</td>
                 </tr>
                 <tr>
                   <td><strong>實際 － 預期</strong></td>
-                  <td style="color:var(--accent); font-weight:700;">-2.70 元，回吐前日逾半漲幅</td>
+                  <td style="color:var(--accent); font-weight:700;">-3.40 元，兩日累計重挫 6.10 元</td>
                 </tr>
               </tbody>
             </table>
@@ -719,15 +726,15 @@
           <div class="card" style="display:flex; flex-direction:column; gap:16px; justify-content:center;">
             <h3 style="font-size:16px; color:var(--primary);">解釋落差成因</h3>
             <div>
-              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">1. 低估突發政策利空</div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">1. 政策利空引發連鎖賣壓</div>
               <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-                市場期待年底做帳行情，低估 AI 晶片出口管制加嚴的立即衝擊。
+                美國 AI 出口管制法案細節持續發酵，市場恐慌情緒未在一天內消化完畢，導致早盤跌破 90 元後停損賣壓湧現。
               </p>
             </div>
             <div>
-              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">2. 外資籌碼反轉過快</div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">2. 內外資籌碼明顯背離</div>
               <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-                前一日大舉回補，隔日立即轉賣 158.11 億元，風險偏好不穩。
+                12/23 外資雖轉買 103.90 億元，但投信賣超 77.19 億、自營商賣超 58.74 億，內資年底調節力道成為壓盤主力。
               </p>
             </div>
           </div>
@@ -747,7 +754,7 @@
 
       <div class="card card-green" style="margin-bottom:20px;">
         <div style="font-size:15px; line-height:1.6;">
-          結合 <strong>MA5（週線，看短期動能）</strong>與 <strong>MA20（月線，看中期平均成本）</strong>作為基準線，再加入即時四因子變數進行區間調整。
+          結合 <strong>MA5（週線，約 90.12 元）</strong>與 <strong>MA20（月線，中期成本基準）</strong>作為基準線，再加入即時四因子變數進行區間調整。
         </div>
         <div class="formula-box">N 日 MA ＝ 最近 N 個交易日收盤價總和 ÷ N</div>
       </div>
@@ -757,28 +764,28 @@
           <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 01</div>
           <h3 style="color:var(--primary); margin-bottom:8px;">均線位置</h3>
           <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-            以 90.45 元為起點，觀察 5 日線支撐與 20 日線壓力是否收斂。
+            以 87.05 元為起點，股價已跌破 MA5（90.12 元），上方 90 元整數關卡與 MA5 轉為短線壓力。
           </p>
         </div>
         <div class="card">
           <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 02</div>
-          <h3 style="color:var(--primary); margin-bottom:8px;">外資籌碼</h3>
+          <h3 style="color:var(--primary); margin-bottom:8px;">法人籌碼</h3>
           <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-            12/21 大買與 12/22 轉賣拉鋸，外資態度決定能否站穩 92 ~ 93 元。
+            觀察 12/23 外資買超 103.90 億元能否延續，以及投信、自營商年底調節是否趨緩。
           </p>
         </div>
         <div class="card">
           <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 03</div>
           <h3 style="color:var(--primary); margin-bottom:8px;">政策與消息</h3>
           <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-            美國 AI 晶片管制後續細節影響科技權值股本益比。
+            美國 AI 晶片管制法案後續簽署與執行細節，持續牽動科技權值股本益比。
           </p>
         </div>
         <div class="card">
           <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">FACTOR 04</div>
           <h3 style="color:var(--primary); margin-bottom:8px;">假期效應</h3>
           <p style="font-size:14.5px; line-height:1.6; color:var(--muted);">
-            12/25 逢聖誕節休市前後，交投偏觀望，抑制單邊大漲大跌。
+            12/25 逢聖誕節休市前後，外資放假、交投轉趨觀望，有助於減緩單邊急殺動能。
           </p>
         </div>
       </div>
@@ -791,47 +798,47 @@
           <div class="slide-kicker">05 / FORECAST & SCENARIOS</div>
           <h2 class="slide-title">預測結果與依據：未來一週三情境延伸</h2>
         </div>
-        <div class="slide-meta">歷史走勢 (12/15~12/22)<br>虛線為預測區間</div>
+        <div class="slide-meta">歷史走勢 (12/15~12/23)<br>虛線為預測區間</div>
       </div>
 
       <div class="grid-2">
         <div class="chart-card">
           <div class="chart-title">
-            <span>歷史走勢 (12/15 ~ 12/22) 與三情境延伸</span>
+            <span>歷史走勢 (12/15 ~ 12/23) 與三情境延伸</span>
             <span style="font-size:12px; color:var(--muted);">虛線為預測區間</span>
           </div>
           <div class="chart-wrap">
             <canvas id="forecastChart"></canvas>
           </div>
           <div class="chart-notes">
-            <span style="color:var(--info);">● 樂觀 93.0 ~ 96.0</span>
-            <span style="color:var(--accent);">● 中性 88.0 ~ 92.5</span>
-            <span style="color:var(--primary);">● 悲觀 85.0 ~ 88.0</span>
+            <span style="color:var(--info);">● 樂觀 90.0 ~ 93.0</span>
+            <span style="color:var(--accent);">● 中性 85.0 ~ 90.0</span>
+            <span style="color:var(--primary);">● 悲觀 82.0 ~ 85.0</span>
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="card card-blue" style="padding:14px 18px;">
-            <div style="font-weight:700; color:var(--info); margin-bottom:4px;">樂觀情境（93.0 ~ 96.0 元）｜25%</div>
+            <div style="font-weight:700; color:var(--info); margin-bottom:4px;">樂觀情境（90.0 ~ 93.0 元）｜25%</div>
             <p style="font-size:14px; color:var(--muted); line-height:1.5;">
-              利空鈍化、外資轉連續買超，突破 93.15 元並向月線推進。
+              外資延續買超且利空鈍化，帶動股價重新站回 MA5（90.12 元）之上並挑戰 93 元壓力。
             </p>
           </div>
           <div class="card card-amber" style="padding:14px 18px;">
-            <div style="font-weight:700; color:var(--accent); margin-bottom:4px;">中性基準情境（88.0 ~ 92.5 元）｜55%</div>
+            <div style="font-weight:700; color:var(--accent); margin-bottom:4px;">中性基準情境（85.0 ~ 90.0 元）｜55%</div>
             <p style="font-size:14px; color:var(--muted); line-height:1.5;">
-              聖誕假期前偏觀望，守穩 MA5 支撐，92 ~ 93 元遇壓震盪。
+              聖誕假期前後交投觀望，下有 85.00 元前低支撐、上有 90 元整數與 MA5 壓力，區間整理。
             </p>
           </div>
           <div class="card card-green" style="padding:14px 18px;">
-            <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">悲觀情境（85.0 ~ 88.0 元）｜20%</div>
+            <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">悲觀情境（82.0 ~ 85.0 元）｜20%</div>
             <p style="font-size:14px; color:var(--muted); line-height:1.5;">
-              管制消息發酵、外資擴大賣超，回測 85.00 元前低支撐。
+              政策利空持續發酵、內外資同步調節，跌破 85.00 元前低並下探 82 元支撐。
             </p>
           </div>
           <div class="card" style="background:var(--primary-soft); border-color:#C2D3CA; padding:14px 18px; font-size:13.5px; line-height:1.55;">
-            <div><strong>預測依據 1｜均線反壓明確：</strong>上方 93 ~ 97 元套牢區與大盤月線壓力重，短期難一次突破。</div>
-            <div style="margin-top:6px;"><strong>預測依據 2｜跌深具技術面支撐：</strong>12/15 已確認 85.00 元有強勁買盤承接，年底調節力道通常趨緩。</div>
+            <div><strong>預測依據 1｜短均反壓明確：</strong>跌破 MA5（90.12 元）後上方套牢籌碼加重，短期難直接V型反轉。</div>
+            <div style="margin-top:6px;"><strong>預測依據 2｜前低具支撐力：</strong>12/15 低點 85.00 元已確認過承接買盤，加上 12/23 外資逆勢轉買逾百億。</div>
           </div>
         </div>
       </div>
@@ -848,12 +855,16 @@
           <span style="color:var(--border);">|</span>
           <span>412540238 伍家儀</span>
         </div>
+        <p class="disclaimer">
+          資料來源：臺灣證券交易所、中央社、Investing.com、玩股網、美國國會公開資訊（截至 2026/12/23）。<br>
+          本報告僅供學術討論，不構成任何投資建議。
+        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- 底部置中膠囊頁碼（含獨立小箭頭，任何螢幕大小都能點） -->
+  <!-- 底部置中膠囊頁碼 -->
   <div class="floating-pager">
     <button type="button" class="mini-arrow" id="miniPrev" aria-label="上一頁">‹</button>
     <div class="pager-dots" id="pagerDots"></div>
@@ -920,23 +931,22 @@
 
       updateUI();
 
-      // 圖表初始化（包在 try-catch 裡，確保即使 CDN 載入慢也不會影響翻頁按鈕）
       try {
         if (typeof Chart !== 'undefined') {
           new Chart(document.getElementById('trendChart'), {
             type: 'line',
             data: {
-              labels: ['12/01', '12/04', '12/08', '12/11', '12/15', '12/17', '12/19', '12/21', '12/22'],
+              labels: ['12/01', '12/04', '12/08', '12/11', '12/15', '12/17', '12/18', '12/21', '12/22', '12/23'],
               datasets: [{
                 label: '0050 收盤價 (元)',
-                data: [97.90, 96.20, 94.80, 91.50, 85.00, 88.40, 90.80, 93.15, 90.45],
+                data: [97.90, 96.40, 91.30, 86.15, 85.00, 89.95, 90.00, 93.15, 90.45, 87.05],
                 borderColor: '#1B4332',
                 backgroundColor: 'rgba(27, 67, 50, 0.08)',
                 borderWidth: 2.5,
                 tension: 0.32,
                 fill: true,
                 pointRadius: 5,
-                pointBackgroundColor: ['#1B4332','#1B4332','#1B4332','#1B4332','#059669','#1B4332','#1B4332','#1D4ED8','#B45309']
+                pointBackgroundColor: ['#1B4332','#1B4332','#1B4332','#1B4332','#059669','#1B4332','#1B4332','#1D4ED8','#B45309','#991B1B']
               }]
             },
             options: {
@@ -944,7 +954,7 @@
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
               scales: {
-                y: { min: 83, max: 100, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
+                y: { min: 82, max: 100, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
                 x: { grid: { display: false } }
               }
             }
@@ -953,11 +963,11 @@
           new Chart(document.getElementById('forecastChart'), {
             type: 'line',
             data: {
-              labels: ['12/15', '12/17', '12/19', '12/21', '12/22', '12/25(預)', '12/29(預)'],
+              labels: ['12/15', '12/17', '12/18', '12/21', '12/22', '12/23', '12/28(預)', '12/30(預)'],
               datasets: [
                 {
                   label: '歷史走勢',
-                  data: [85.00, 88.40, 90.80, 93.15, 90.45, null, null],
+                  data: [85.00, 89.95, 90.00, 93.15, 90.45, 87.05, null, null],
                   borderColor: '#1B2420',
                   borderWidth: 2.5,
                   tension: 0.3,
@@ -965,8 +975,8 @@
                   pointBackgroundColor: '#1B2420'
                 },
                 {
-                  label: '樂觀 (93.0~96.0)',
-                  data: [null, null, null, null, 90.45, 93.00, 96.00],
+                  label: '樂觀 (90.0~93.0)',
+                  data: [null, null, null, null, null, 87.05, 90.20, 93.00],
                   borderColor: '#1D4ED8',
                   borderDash: [6, 5],
                   borderWidth: 2.5,
@@ -974,8 +984,8 @@
                   pointBackgroundColor: '#1D4ED8'
                 },
                 {
-                  label: '中性 (88.0~92.5)',
-                  data: [null, null, null, null, 90.45, 90.20, 90.50],
+                  label: '中性 (85.0~90.0)',
+                  data: [null, null, null, null, null, 87.05, 87.50, 88.20],
                   borderColor: '#B45309',
                   borderDash: [6, 5],
                   borderWidth: 2.5,
@@ -983,8 +993,8 @@
                   pointBackgroundColor: '#B45309'
                 },
                 {
-                  label: '悲觀 (85.0~88.0)',
-                  data: [null, null, null, null, 90.45, 87.80, 85.00],
+                  label: '悲觀 (82.0~85.0)',
+                  data: [null, null, null, null, null, 87.05, 84.80, 82.00],
                   borderColor: '#1B4332',
                   borderDash: [6, 5],
                   borderWidth: 2.5,
@@ -998,7 +1008,7 @@
               maintainAspectRatio: false,
               plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
               scales: {
-                y: { min: 83, max: 98, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
+                y: { min: 80, max: 96, grid: { color: '#E6ECE9' }, ticks: { callback: v => v + ' 元' } },
                 x: { grid: { display: false } }
               }
             }
